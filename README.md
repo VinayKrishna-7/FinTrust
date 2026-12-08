@@ -48,12 +48,4 @@ npm run dev
 ```
 
 - Frontend: http://localhost:5173
-
-## Demo Accounts
-
-| Role | Username | Password |
-| --- | --- | --- |
-| Customer | `alice` | `Alice@123` |
-| Customer | `bob` | `Bob@123` |
-| Bank Employee | `employee` | `Employee@123` |
-| Admin | `admin` | `Admin@123` |
+- Register a new customer profile on `/register` to create your account and sign in.

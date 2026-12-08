@@ -13,22 +13,18 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const submitLogin = async (user, pass) => {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
     setError('');
     setLoading(true);
     try {
-      await login(user, pass);
+      await login(username.trim(), password);
       navigate('/');
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid username or password.');
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    submitLogin(username, password);
   };
 
   return (
@@ -58,36 +54,29 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label className="form-label">Username</label>
-            <input className="input" value={username} onChange={(e) => setUsername(e.target.value)} required />
+            <input
+              className="input"
+              autoComplete="username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+            />
           </div>
           <div className="form-group">
             <label className="form-label">Password</label>
-            <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <input
+              className="input"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
           </div>
           <button className="btn btn-primary" style={{ width: '100%', padding: '10px 14px' }} disabled={loading}>
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
-
-        <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
-          <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>
-            Sample accounts:
-          </div>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={() => submitLogin('alice', 'Alice@123')}>
-              Alice
-            </button>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={() => submitLogin('bob', 'Bob@123')}>
-              Bob
-            </button>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={() => submitLogin('employee', 'Employee@123')}>
-              Employee
-            </button>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={() => submitLogin('admin', 'Admin@123')}>
-              Admin
-            </button>
-          </div>
-        </div>
 
         <p style={{ marginTop: 18, fontSize: 13, color: 'var(--text-muted)', textAlign: 'center' }}>
           Don&apos;t have an account?{' '}

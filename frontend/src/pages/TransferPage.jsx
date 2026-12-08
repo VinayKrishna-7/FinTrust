@@ -7,7 +7,7 @@ const newUuid = () => (crypto.randomUUID ? crypto.randomUUID() : `tx-${Date.now(
 export default function TransferPage() {
   const [accounts, setAccounts] = useState([]);
   const [senderAccountNumber, setSenderAccountNumber] = useState('');
-  const [receiverAccountNumber, setReceiverAccountNumber] = useState('FT2000000001');
+  const [receiverAccountNumber, setReceiverAccountNumber] = useState('');
   const [amount, setAmount] = useState('100.00');
   const [description, setDescription] = useState('');
   const [idempotencyKey, setIdempotencyKey] = useState(newUuid());
