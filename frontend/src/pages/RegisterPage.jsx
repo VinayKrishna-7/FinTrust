@@ -58,30 +58,30 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit}>
           <div className="grid grid-2" style={{ gap: 12 }}>
             <div className="form-group">
-              <label className="form-label">First Name</label>
+              <label className="form-label">First Name<span className="required-star" aria-hidden="true">*</span></label>
               <input className="input" name="firstName" value={form.firstName} onChange={onChange} required />
             </div>
             <div className="form-group">
-              <label className="form-label">Last Name</label>
+              <label className="form-label">Last Name<span className="required-star" aria-hidden="true">*</span></label>
               <input className="input" name="lastName" value={form.lastName} onChange={onChange} required />
             </div>
           </div>
           <div className="grid grid-2" style={{ gap: 12 }}>
             <div className="form-group">
-              <label className="form-label">Username</label>
+              <label className="form-label">Username<span className="required-star" aria-hidden="true">*</span></label>
               <input className="input" name="username" value={form.username} onChange={onChange} required />
             </div>
             <div className="form-group">
-              <label className="form-label">Phone</label>
+              <label className="form-label">Phone<span className="required-star" aria-hidden="true">*</span></label>
               <input className="input" name="phone" value={form.phone} onChange={onChange} placeholder="+1-555-010-9999" required />
             </div>
           </div>
           <div className="form-group">
-            <label className="form-label">Email</label>
+            <label className="form-label">Email<span className="required-star" aria-hidden="true">*</span></label>
             <input className="input" type="email" name="email" value={form.email} onChange={onChange} required />
           </div>
           <div className="form-group">
-            <label className="form-label">Password</label>
+            <label className="form-label">Password<span className="required-star" aria-hidden="true">*</span></label>
             <input className="input" type="password" name="password" value={form.password} onChange={onChange} minLength={6} required />
           </div>
           <div className="grid grid-2" style={{ gap: 12 }}>

@@ -428,6 +428,12 @@ a {
   color: var(--text);
 }
 
+.required-star {
+  color: var(--danger);
+  margin-left: 3px;
+  font-weight: 600;
+}
+
 .input,
 .select {
   width: 100%;

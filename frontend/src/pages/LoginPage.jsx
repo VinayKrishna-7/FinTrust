@@ -53,7 +53,9 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label className="form-label">Username</label>
+            <label className="form-label">
+              Username<span className="required-star" aria-hidden="true">*</span>
+            </label>
             <input
               className="input"
               autoComplete="username"
@@ -63,7 +65,9 @@ export default function LoginPage() {
             />
           </div>
           <div className="form-group">
-            <label className="form-label">Password</label>
+            <label className="form-label">
+              Password<span className="required-star" aria-hidden="true">*</span>
+            </label>
             <input
               className="input"
               type="password"
